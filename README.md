@@ -2,7 +2,7 @@
 
 A summary card visualization for Looker dashboards showing up to 4 configurable KPI metrics with a stacked horizontal bar for segment breakdown.
 
-![KPI Card Example](https://via.placeholder.com/600x280/f5f5f5/333?text=KPI+Card+Preview)
+![KPI Card Example](preview.png)
 
 ---
 
