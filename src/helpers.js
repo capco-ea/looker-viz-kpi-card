@@ -1,0 +1,122 @@
+/**
+ * Formatting utilities and data processing for Looker KPI Card visualization.
+ */
+
+// ─── Number Formatting ─────────────────────────────────────────────────────
+
+function formatNumber(n) {
+  if (n == null || isNaN(n)) return '—';
+  return n.toLocaleString('en-US');
+}
+
+function formatCurrency(n) {
+  if (n == null || isNaN(n)) return '—';
+  return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+}
+
+function formatPercent(n) {
+  if (n == null || isNaN(n)) return '—';
+  return n.toFixed(1) + '%';
+}
+
+/**
+ * Format a value based on the user-selected format type.
+ * Falls back to Looker's rendered value if available.
+ */
+function formatValue(value, formatType, renderedValue) {
+  if (renderedValue && formatType === 'auto') return renderedValue;
+  var n = Number(value);
+  switch (formatType) {
+    case 'currency': return formatCurrency(n);
+    case 'percent':  return formatPercent(n);
+    case 'number':   return formatNumber(n);
+    case 'auto':
+    default:         return renderedValue || formatNumber(n);
+  }
+}
+
+// ─── Data Processing ────────────────────────────────────────────────────────
+
+/**
+ * Process Looker query data into a structure the renderer can use.
+ *
+ * @param {Array} data - Row array from Looker
+ * @param {Object} queryResponse - Query metadata
+ * @param {Object} config - Current viz config
+ * @returns {Object} { title, subtitle, kpis[], segments[], barMeasureIndex }
+ */
+function processQueryData(data, queryResponse, config) {
+  var dims = queryResponse.fields.dimension_like || [];
+  var measures = queryResponse.fields.measure_like || [];
+
+  if (dims.length === 0 || measures.length === 0) {
+    return null;
+  }
+
+  var dimField = dims[0];
+
+  // Build segment list from rows
+  var segments = data.map(function (row) {
+    var dimCell = row[dimField.name];
+    var seg = {
+      label: dimCell.rendered || dimCell.value || '(empty)',
+      values: [],
+      rendered: [],
+    };
+    measures.forEach(function (m) {
+      var cell = row[m.name];
+      seg.values.push(cell ? Number(cell.value) : 0);
+      seg.rendered.push(cell ? (cell.rendered || String(cell.value)) : '—');
+    });
+    return seg;
+  });
+
+  // Compute KPI totals across all segments
+  var kpis = measures.map(function (m, i) {
+    var total = 0;
+    segments.forEach(function (seg) {
+      total += seg.values[i] || 0;
+    });
+    return {
+      fieldName: m.name,
+      fieldLabel: m.label_short || m.label || m.name,
+      total: total,
+      valueFormat: m.value_format || null,
+    };
+  });
+
+  // Determine which measure drives the bar widths
+  var barMeasureIdx = 0;
+  if (config.bar_measure) {
+    var idx = measures.findIndex(function (m) { return m.name === config.bar_measure; });
+    if (idx >= 0) barMeasureIdx = idx;
+  }
+
+  // Compute bar percentages
+  var barTotal = 0;
+  segments.forEach(function (seg) { barTotal += seg.values[barMeasureIdx] || 0; });
+  segments.forEach(function (seg) {
+    seg.barValue = seg.values[barMeasureIdx] || 0;
+    seg.barPct = barTotal > 0 ? (seg.barValue / barTotal) * 100 : 0;
+  });
+
+  // Sort segments by bar value descending
+  segments.sort(function (a, b) { return b.barValue - a.barValue; });
+
+  return {
+    title: config.card_title || '',
+    subtitle: config.card_subtitle || '',
+    kpis: kpis,
+    segments: segments,
+    measures: measures,
+    barTotal: barTotal,
+  };
+}
+
+module.exports = {
+  formatNumber: formatNumber,
+  formatCurrency: formatCurrency,
+  formatPercent: formatPercent,
+  formatValue: formatValue,
+  processQueryData: processQueryData,
+};

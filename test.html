@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KPI Card Viz — Local Test</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #f5f5f5; padding: 32px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    h1 { font-size: 20px; margin-bottom: 8px; }
+    p.desc { color: #666; font-size: 14px; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; }
+    .tile { height: 280px; }
+  </style>
+</head>
+<body>
+  <h1>KPI Card Visualization — Test Harness</h1>
+  <p class="desc">Simulates Looker's plugin lifecycle with mock data. Each tile below is one viz instance.</p>
+
+  <div class="grid">
+    <div class="tile" id="tile-1"></div>
+    <div class="tile" id="tile-2"></div>
+    <div class="tile" id="tile-3"></div>
+    <div class="tile" id="tile-4"></div>
+  </div>
+
+  <script>
+    // ── Mock Looker plugin API ──────────────────────────────────
+    var registeredViz = null;
+    window.looker = {
+      plugins: {
+        visualizations: {
+          add: function (viz) { registeredViz = viz; }
+        }
+      }
+    };
+  </script>
+  <script src="kpi-card.js"></script>
+  <script>
+    // ── Mock data (matches offer wall shape) ────────────────────
+    var mockScenarios = [
+      {
+        title: 'MLP Laundry',
+        subtitle: 'Jan 1 – Apr 8, 2026',
+        data: [
+          { segment: { value: 'Card B ($39)' },       sessions: { value: 15570 }, purchases: { value: 956 },  offer_orders: { value: 876 },  offer_revenue: { value: 43087.45, rendered: '$43,087.45' } },
+          { segment: { value: 'Card A ($19)' },       sessions: { value: 800 },   purchases: { value: 60 },   offer_orders: { value: 11 },   offer_revenue: { value: 209.00, rendered: '$209.00' } },
+        ],
+      },
+      {
+        title: 'DWS Dishwasher',
+        subtitle: 'Jan 1 – Apr 8, 2026',
+        data: [
+          { segment: { value: 'Card A ($29.95)' },    sessions: { value: 6037 },  purchases: { value: 272 },  offer_orders: { value: 179 },  offer_revenue: { value: 5361.05, rendered: '$5,361.05' } },
+          { segment: { value: 'Card B ($19.95)' },    sessions: { value: 1200 },  purchases: { value: 80 },   offer_orders: { value: 3 },    offer_revenue: { value: 59.85, rendered: '$59.85' } },
+        ],
+      },
+      {
+        title: 'DEG Degreaser',
+        subtitle: 'Jan 1 – Apr 8, 2026',
+        data: [
+          { segment: { value: 'Card B ($39.95)' },    sessions: { value: 36456 }, purchases: { value: 583 },  offer_orders: { value: 190 },  offer_revenue: { value: 7590.50, rendered: '$7,590.50' } },
+          { segment: { value: 'Card C ($24.95)' },    sessions: { value: 8000 },  purchases: { value: 200 },  offer_orders: { value: 155 },  offer_revenue: { value: 3867.25, rendered: '$3,867.25' } },
+          { segment: { value: 'Card A ($19.95)' },    sessions: { value: 5000 },  purchases: { value: 150 },  offer_orders: { value: 126 },  offer_revenue: { value: 2513.70, rendered: '$2,513.70' } },
+        ],
+      },
+      {
+        title: 'TFH Dryer Angel',
+        subtitle: 'Jan 1 – Apr 8, 2026',
+        data: [
+          { segment: { value: 'Card B ($39)' },       sessions: { value: 3837 },  purchases: { value: 112 },  offer_orders: { value: 72 },   offer_revenue: { value: 2808.00, rendered: '$2,808.00' } },
+          { segment: { value: 'Card C ($36)' },       sessions: { value: 600 },   purchases: { value: 30 },   offer_orders: { value: 8 },    offer_revenue: { value: 288.00, rendered: '$288.00' } },
+          { segment: { value: 'Card A ($19)' },       sessions: { value: 300 },   purchases: { value: 10 },   offer_orders: { value: 3 },    offer_revenue: { value: 57.00, rendered: '$57.00' } },
+        ],
+      },
+    ];
+
+    var queryResponse = {
+      fields: {
+        dimension_like: [{ name: 'segment', label: 'Segment' }],
+        measure_like: [
+          { name: 'sessions',      label: 'Sessions',      label_short: 'Sessions' },
+          { name: 'purchases',     label: 'Purchases',     label_short: 'Purchases' },
+          { name: 'offer_orders',  label: 'Offer Orders',  label_short: 'Offer Orders' },
+          { name: 'offer_revenue', label: 'Offer Revenue', label_short: 'Offer Revenue' },
+        ],
+      },
+    };
+
+    // ── Run each tile ───────────────────────────────────────────
+    mockScenarios.forEach(function (scenario, i) {
+      var tileEl = document.getElementById('tile-' + (i + 1));
+      var context = {
+        container: null,
+        clearErrors: function () {},
+        addError: function (e) { console.error(e.title + ': ' + e.message); },
+        trigger: function () {},
+      };
+
+      registeredViz.create.call(context, tileEl, {});
+
+      var cfg = {
+        card_title: scenario.title,
+        card_subtitle: scenario.subtitle,
+        show_bar: true,
+        show_top_segment: true,
+        bar_label_min_pct: 15,
+        bar_measure: 'offer_orders',
+        kpi_4_format: 'currency',
+      };
+
+      registeredViz.updateAsync.call(
+        context,
+        scenario.data,
+        tileEl,
+        cfg,
+        queryResponse,
+        {},
+        function () {}
+      );
+    });
+  </script>
+</body>
+</html>

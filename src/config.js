@@ -1,0 +1,87 @@
+/**
+ * Looker visualization options (config panel).
+ *
+ * Dynamic options (measure dropdowns) are built at runtime in kpi-card.js
+ * based on the query's actual measures. This file defines the static options.
+ */
+
+var DEFAULT_COLORS = [
+  '#10b981', // emerald-500
+  '#3b82f6', // blue-500
+  '#f59e0b', // amber-500
+  '#94a3b8', // slate-400
+  '#f87171', // red-400
+  '#8b5cf6', // violet-500
+  '#ec4899', // pink-500
+  '#06b6d4', // cyan-500
+];
+
+var baseOptions = {
+  // ── Labels ──────────────────────────────────────────────────
+  card_title: {
+    type: 'string',
+    display: 'text',
+    label: 'Card Title',
+    placeholder: 'Auto from query',
+    section: 'Labels',
+    order: 1,
+  },
+  card_subtitle: {
+    type: 'string',
+    display: 'text',
+    label: 'Subtitle',
+    placeholder: 'e.g. Jan 1 – Apr 8, 2026',
+    section: 'Labels',
+    order: 2,
+  },
+
+  // ── KPI Slots ───────────────────────────────────────────────
+  // KPI measure assignments are built dynamically in kpi-card.js
+
+  kpi_1_label: { type: 'string', display: 'text', label: 'KPI 1 Label', section: 'KPIs', order: 1, placeholder: 'Auto' },
+  kpi_1_format: { type: 'string', display: 'select', label: 'KPI 1 Format', section: 'KPIs', order: 2, values: [{ 'Auto': 'auto' }, { 'Number': 'number' }, { 'Currency': 'currency' }, { 'Percent': 'percent' }], default: 'auto', display_size: 'half' },
+  kpi_2_label: { type: 'string', display: 'text', label: 'KPI 2 Label', section: 'KPIs', order: 3, placeholder: 'Auto' },
+  kpi_2_format: { type: 'string', display: 'select', label: 'KPI 2 Format', section: 'KPIs', order: 4, values: [{ 'Auto': 'auto' }, { 'Number': 'number' }, { 'Currency': 'currency' }, { 'Percent': 'percent' }], default: 'auto', display_size: 'half' },
+  kpi_3_label: { type: 'string', display: 'text', label: 'KPI 3 Label', section: 'KPIs', order: 5, placeholder: 'Auto' },
+  kpi_3_format: { type: 'string', display: 'select', label: 'KPI 3 Format', section: 'KPIs', order: 6, values: [{ 'Auto': 'auto' }, { 'Number': 'number' }, { 'Currency': 'currency' }, { 'Percent': 'percent' }], default: 'auto', display_size: 'half' },
+  kpi_4_label: { type: 'string', display: 'text', label: 'KPI 4 Label', section: 'KPIs', order: 7, placeholder: 'Auto' },
+  kpi_4_format: { type: 'string', display: 'select', label: 'KPI 4 Format', section: 'KPIs', order: 8, values: [{ 'Auto': 'auto' }, { 'Number': 'number' }, { 'Currency': 'currency' }, { 'Percent': 'percent' }], default: 'auto', display_size: 'half' },
+
+  // ── Bar ─────────────────────────────────────────────────────
+  show_bar: {
+    type: 'boolean',
+    label: 'Show Stacked Bar',
+    section: 'Bar',
+    order: 1,
+    default: true,
+  },
+  show_top_segment: {
+    type: 'boolean',
+    label: 'Show Top Segment Label',
+    section: 'Bar',
+    order: 2,
+    default: true,
+  },
+  bar_label_min_pct: {
+    type: 'number',
+    display: 'range',
+    label: 'Min % to Show Label',
+    section: 'Bar',
+    order: 3,
+    default: 15,
+    min: 0,
+    max: 50,
+  },
+
+  // ── Colors ──────────────────────────────────────────────────
+  color_1: { type: 'string', display: 'color', label: 'Segment 1', section: 'Colors', order: 1, default: DEFAULT_COLORS[0] },
+  color_2: { type: 'string', display: 'color', label: 'Segment 2', section: 'Colors', order: 2, default: DEFAULT_COLORS[1] },
+  color_3: { type: 'string', display: 'color', label: 'Segment 3', section: 'Colors', order: 3, default: DEFAULT_COLORS[2] },
+  color_4: { type: 'string', display: 'color', label: 'Segment 4', section: 'Colors', order: 4, default: DEFAULT_COLORS[3] },
+  color_5: { type: 'string', display: 'color', label: 'Segment 5', section: 'Colors', order: 5, default: DEFAULT_COLORS[4] },
+};
+
+module.exports = {
+  baseOptions: baseOptions,
+  DEFAULT_COLORS: DEFAULT_COLORS,
+};

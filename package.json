@@ -1,0 +1,16 @@
+{
+  "name": "looker-viz-kpi-card",
+  "version": "1.0.0",
+  "description": "Looker custom visualization: KPI card with stacked bar breakdown",
+  "main": "src/kpi-card.js",
+  "scripts": {
+    "build": "webpack --mode production",
+    "watch": "webpack --mode development --watch"
+  },
+  "devDependencies": {
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
