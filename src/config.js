@@ -59,9 +59,11 @@ var baseOptions = {
     order: 1,
     default: true,
   },
-  show_top_segment: {
-    type: 'boolean',
-    label: 'Show Top Segment Label',
+  bar_footer_text: {
+    type: 'string',
+    display: 'text',
+    label: 'Footer Text',
+    placeholder: 'Auto (shows top segment) or leave blank to hide',
     section: 'Bar',
     order: 2,
     default: true,

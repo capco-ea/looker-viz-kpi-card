@@ -179,13 +179,22 @@ function renderBarSection(processed, config) {
 
   section.appendChild(bar);
 
-  // Top segment label
-  if (config.show_top_segment !== false && processed.segments.length > 0) {
-    var top = processed.segments[0]; // already sorted desc
-    var topLabel = document.createElement('div');
-    topLabel.textContent = 'Top: ' + top.label + ' \u2014 ' + helpers.formatPercent(top.barPct) + ' of total';
-    topLabel.style.cssText = 'font-size:12px;color:' + COLORS.text_muted + ';margin-top:6px';
-    section.appendChild(topLabel);
+  // Footer text below bar
+  // If bar_footer_text is set, use that exact string. If unset, auto-generate from top segment.
+  // If explicitly empty string (user cleared it), hide entirely.
+  var footerText = config.bar_footer_text;
+  if (footerText === undefined || footerText === null) {
+    // Auto mode: show top segment
+    if (processed.segments.length > 0) {
+      var top = processed.segments[0];
+      footerText = 'Top: ' + top.label + ' \u2014 ' + helpers.formatPercent(top.barPct) + ' of total';
+    }
+  }
+  if (footerText) {
+    var footerEl = document.createElement('div');
+    footerEl.textContent = footerText;
+    footerEl.style.cssText = 'font-size:12px;color:' + COLORS.text_muted + ';margin-top:6px';
+    section.appendChild(footerEl);
   }
 
   return section;
