@@ -43,9 +43,10 @@ function formatValue(value, formatType, renderedValue) {
  * @param {Array} data - Row array from Looker
  * @param {Object} queryResponse - Query metadata
  * @param {Object} config - Current viz config
+ * @param {Object} [totalsData] - Looker totals row (from queryResponse.totals_data)
  * @returns {Object} { title, subtitle, kpis[], segments[], barMeasureIndex }
  */
-function processQueryData(data, queryResponse, config) {
+function processQueryData(data, queryResponse, config, totalsData) {
   var dims = queryResponse.fields.dimension_like || [];
   var measures = queryResponse.fields.measure_like || [];
 
@@ -71,16 +72,35 @@ function processQueryData(data, queryResponse, config) {
     return seg;
   });
 
-  // Compute KPI totals across all segments
+  // Compute KPI values with per-slot aggregation (sum, average, or from totals)
   var kpis = measures.map(function (m, i) {
-    var total = 0;
-    segments.forEach(function (seg) {
-      total += seg.values[i] || 0;
-    });
+    var slotNum = i + 1;
+    var aggMode = config['kpi_' + slotNum + '_agg'] || 'sum';
+
+    var value;
+    var totalsRendered = null;
+
+    if (aggMode === 'totals' && totalsData && totalsData[m.name]) {
+      // Use Looker's pre-computed totals row (respects the measure's native aggregation)
+      var totalsCell = totalsData[m.name];
+      value = Number(totalsCell.value) || 0;
+      totalsRendered = totalsCell.rendered || null;
+    } else if (aggMode === 'average') {
+      var sum = 0;
+      segments.forEach(function (seg) { sum += seg.values[i] || 0; });
+      value = segments.length > 0 ? sum / segments.length : 0;
+    } else {
+      // Default: sum
+      var sum = 0;
+      segments.forEach(function (seg) { sum += seg.values[i] || 0; });
+      value = sum;
+    }
+
     return {
       fieldName: m.name,
       fieldLabel: m.label_short || m.label || m.name,
-      total: total,
+      total: value,
+      totalsRendered: totalsRendered,
       valueFormat: m.value_format || null,
     };
   });

@@ -22,7 +22,9 @@
     <div class="tile" id="tile-2"></div>
     <div class="tile" id="tile-3"></div>
     <div class="tile" id="tile-4"></div>
+    <div class="tile" id="tile-5" style="grid-column: span 2;"></div>
   </div>
+  <p style="max-width:900px;margin:8px 0 0;font-size:13px;color:#888;">Tile 5 tests the "From Totals Row" aggregation — LTV and Avg Days should use Looker's totals, not a naive sum.</p>
 
   <script>
     // ── Mock Looker plugin API ──────────────────────────────────
@@ -87,7 +89,49 @@
       },
     };
 
-    // ── Run each tile ───────────────────────────────────────────
+    // ── Tile 5: Analyst scenario — LTV with averages ─────────────
+    (function () {
+      var ltvData = [
+        { billing_model: { value: 'Subscription' }, customers: { value: 17070, rendered: '17,070' }, ltv: { value: 217.34, rendered: '$217.34' }, avg_days: { value: 41.3, rendered: '41.3' }, avg_orders: { value: 4.43, rendered: '4.43' } },
+        { billing_model: { value: 'One Time' },     customers: { value: 6869, rendered: '6,869' },   ltv: { value: 281.15, rendered: '$281.15' }, avg_days: { value: 33.4, rendered: '33.4' }, avg_orders: { value: 5.64, rendered: '5.64' } },
+      ];
+      var ltvQueryResponse = {
+        fields: {
+          dimension_like: [{ name: 'billing_model', label: 'Billing Model' }],
+          measure_like: [
+            { name: 'ltv',        label: 'Customer LTV',        label_short: 'LTV' },
+            { name: 'avg_days',   label: 'Avg Days Between Cycles', label_short: 'Avg Days Between Cycles' },
+            { name: 'avg_orders', label: 'Average Lifetime Orders', label_short: 'Average Lifetime Orders' },
+            { name: 'customers',  label: 'Customer Customers',  label_short: 'Customers' },
+          ],
+        },
+        // Simulate Looker's totals row (properly computed server-side)
+        totals_data: {
+          ltv:        { value: 235.65, rendered: '$235.65' },
+          avg_days:   { value: 39.3, rendered: '39.3' },
+          avg_orders: { value: 4.78, rendered: '4.78' },
+          customers:  { value: 23939, rendered: '23,939' },
+        },
+      };
+      var tileEl = document.getElementById('tile-5');
+      var ctx = { container: null, clearErrors: function(){}, addError: function(e){ console.error(e.title+': '+e.message); }, trigger: function(){} };
+      registeredViz.create.call(ctx, tileEl, {});
+      registeredViz.updateAsync.call(ctx, ltvData, tileEl, {
+        card_title: 'Active Subscribers LTV by Acquisition Type',
+        card_subtitle: 'Using "From Totals Row" for LTV, Avg Days, Avg Orders',
+        show_bar: true,
+        show_top_segment: true,
+        bar_label_min_pct: 15,
+        bar_measure: 'customers',
+        kpi_1_format: 'currency',
+        kpi_1_agg: 'totals',       // LTV — use Looker's totals (weighted avg, not sum)
+        kpi_2_agg: 'totals',       // Avg Days — use totals
+        kpi_3_agg: 'totals',       // Avg Orders — use totals
+        kpi_4_agg: 'sum',          // Customers — sum is correct
+      }, ltvQueryResponse, {}, function(){});
+    })();
+
+    // ── Run offer wall tiles ────────────────────────────────────
     mockScenarios.forEach(function (scenario, i) {
       var tileEl = document.getElementById('tile-' + (i + 1));
       var context = {

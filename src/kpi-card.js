@@ -103,7 +103,14 @@ looker.plugins.visualizations.add({
     this.trigger('registerOptions', allOptions);
 
     // ── Process data ───────────────────────────────────────────
-    var processed = helpers.processQueryData(data, queryResponse, config);
+    // Pass Looker's totals row if the user enabled "Totals" on the query
+    var totalsData = null;
+    if (queryResponse.totals_data && queryResponse.totals_data[''] ) {
+      totalsData = queryResponse.totals_data[''];
+    } else if (queryResponse.totals_data) {
+      totalsData = queryResponse.totals_data;
+    }
+    var processed = helpers.processQueryData(data, queryResponse, config, totalsData);
 
     if (!processed) {
       this.addError({

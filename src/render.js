@@ -105,13 +105,8 @@ function renderKpiGrid(processed, config) {
     var label = config['kpi_' + slotNum + '_label'] || kpiData.fieldLabel;
     var formatType = config['kpi_' + slotNum + '_format'] || 'auto';
 
-    // Sum rendered values across segments for this measure
-    var measureIdx = processed.kpis.indexOf(kpiData);
-    var renderedTotal = null;
-    if (formatType === 'auto' && processed.segments.length > 0) {
-      // Use Looker's rendered format if all segments have it
-      renderedTotal = null; // Can't aggregate rendered strings — format the total instead
-    }
+    // Use Looker's totals-row rendered value when available (from "From Totals Row" agg mode)
+    var renderedTotal = kpiData.totalsRendered || null;
 
     var formattedValue = helpers.formatValue(kpiData.total, formatType, renderedTotal);
 

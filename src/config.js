@@ -40,12 +40,16 @@ var baseOptions = {
 
   kpi_1_label: { type: 'string', display: 'text', label: 'KPI 1 Label', section: 'KPIs', order: 1, placeholder: 'Auto' },
   kpi_1_format: { type: 'string', display: 'select', label: 'KPI 1 Format', section: 'KPIs', order: 2, values: [{ 'Auto': 'auto' }, { 'Number': 'number' }, { 'Currency': 'currency' }, { 'Percent': 'percent' }], default: 'auto', display_size: 'half' },
+  kpi_1_agg: { type: 'string', display: 'select', label: 'KPI 1 Aggregation', section: 'KPIs', order: 2.5, values: [{ 'Sum': 'sum' }, { 'Average': 'average' }, { 'From Totals Row': 'totals' }], default: 'sum', display_size: 'half' },
   kpi_2_label: { type: 'string', display: 'text', label: 'KPI 2 Label', section: 'KPIs', order: 3, placeholder: 'Auto' },
   kpi_2_format: { type: 'string', display: 'select', label: 'KPI 2 Format', section: 'KPIs', order: 4, values: [{ 'Auto': 'auto' }, { 'Number': 'number' }, { 'Currency': 'currency' }, { 'Percent': 'percent' }], default: 'auto', display_size: 'half' },
+  kpi_2_agg: { type: 'string', display: 'select', label: 'KPI 2 Aggregation', section: 'KPIs', order: 4.5, values: [{ 'Sum': 'sum' }, { 'Average': 'average' }, { 'From Totals Row': 'totals' }], default: 'sum', display_size: 'half' },
   kpi_3_label: { type: 'string', display: 'text', label: 'KPI 3 Label', section: 'KPIs', order: 5, placeholder: 'Auto' },
   kpi_3_format: { type: 'string', display: 'select', label: 'KPI 3 Format', section: 'KPIs', order: 6, values: [{ 'Auto': 'auto' }, { 'Number': 'number' }, { 'Currency': 'currency' }, { 'Percent': 'percent' }], default: 'auto', display_size: 'half' },
+  kpi_3_agg: { type: 'string', display: 'select', label: 'KPI 3 Aggregation', section: 'KPIs', order: 6.5, values: [{ 'Sum': 'sum' }, { 'Average': 'average' }, { 'From Totals Row': 'totals' }], default: 'sum', display_size: 'half' },
   kpi_4_label: { type: 'string', display: 'text', label: 'KPI 4 Label', section: 'KPIs', order: 7, placeholder: 'Auto' },
   kpi_4_format: { type: 'string', display: 'select', label: 'KPI 4 Format', section: 'KPIs', order: 8, values: [{ 'Auto': 'auto' }, { 'Number': 'number' }, { 'Currency': 'currency' }, { 'Percent': 'percent' }], default: 'auto', display_size: 'half' },
+  kpi_4_agg: { type: 'string', display: 'select', label: 'KPI 4 Aggregation', section: 'KPIs', order: 8.5, values: [{ 'Sum': 'sum' }, { 'Average': 'average' }, { 'From Totals Row': 'totals' }], default: 'sum', display_size: 'half' },
 
   // ── Bar ─────────────────────────────────────────────────────
   show_bar: {
