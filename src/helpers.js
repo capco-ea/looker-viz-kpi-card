@@ -19,6 +19,16 @@ function formatPercent(n) {
   return n.toFixed(1) + '%';
 }
 
+function formatNumberNoDecimals(n) {
+  if (n == null || isNaN(n)) return '—';
+  return Math.round(n).toLocaleString('en-US');
+}
+
+function formatCurrencyNoDecimals(n) {
+  if (n == null || isNaN(n)) return '—';
+  return Math.round(n).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+
 /**
  * Format a value based on the user-selected format type.
  * Falls back to Looker's rendered value if available.
@@ -27,11 +37,13 @@ function formatValue(value, formatType, renderedValue) {
   if (renderedValue && formatType === 'auto') return renderedValue;
   var n = Number(value);
   switch (formatType) {
-    case 'currency': return formatCurrency(n);
-    case 'percent':  return formatPercent(n);
-    case 'number':   return formatNumber(n);
+    case 'currency':   return formatCurrency(n);
+    case 'currency_0': return formatCurrencyNoDecimals(n);
+    case 'percent':    return formatPercent(n);
+    case 'number':     return formatNumber(n);
+    case 'number_0':   return formatNumberNoDecimals(n);
     case 'auto':
-    default:         return renderedValue || formatNumber(n);
+    default:           return renderedValue || formatNumber(n);
   }
 }
 
