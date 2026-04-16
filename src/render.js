@@ -58,8 +58,8 @@ function renderCard(container, processed, config) {
     }
     if (processed.subtitle) {
       var subtitle = document.createElement('div');
-      subtitle.textContent = processed.subtitle;
-      subtitle.style.cssText = 'font-size:12px;color:' + COLORS.text_muted + ';margin-top:2px';
+      subtitle.innerHTML = helpers.inlineMarkdown(processed.subtitle);
+      subtitle.style.cssText = 'font-size:12px;color:' + COLORS.text_muted + ';margin-top:2px;line-height:1.4';
       header.appendChild(subtitle);
     }
     card.appendChild(header);
@@ -192,8 +192,8 @@ function renderBarSection(processed, config) {
   }
   if (footerText) {
     var footerEl = document.createElement('div');
-    footerEl.textContent = footerText;
-    footerEl.style.cssText = 'font-size:12px;color:' + COLORS.text_muted + ';margin-top:6px';
+    footerEl.innerHTML = helpers.inlineMarkdown(footerText);
+    footerEl.style.cssText = 'font-size:12px;color:' + COLORS.text_muted + ';margin-top:6px;line-height:1.4';
     section.appendChild(footerEl);
   }
 

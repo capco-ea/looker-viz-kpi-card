@@ -145,10 +145,40 @@ function processQueryData(data, queryResponse, config, totalsData) {
   };
 }
 
+// ─── Inline Markdown ────────────────────────────────────────────────────────
+
+/**
+ * Convert a subset of inline markdown to HTML.
+ * Supports: **bold**, *italic*, [links](url), `code`, ~~strikethrough~~
+ * Escapes HTML entities first to prevent injection.
+ */
+function inlineMarkdown(text) {
+  if (!text) return '';
+  // Escape HTML
+  var s = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  // Bold: **text** or __text__
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/__(.+?)__/g, '<strong>$1</strong>');
+  // Italic: *text* or _text_
+  s = s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  s = s.replace(/(?<!\w)_(.+?)_(?!\w)/g, '<em>$1</em>');
+  // Strikethrough: ~~text~~
+  s = s.replace(/~~(.+?)~~/g, '<s>$1</s>');
+  // Code: `text`
+  s = s.replace(/`(.+?)`/g, '<code style="background:#f1f5f9;padding:1px 4px;border-radius:3px;font-size:11px">$1</code>');
+  // Links: [text](url)
+  s = s.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" style="color:#3b82f6;text-decoration:underline">$1</a>');
+  return s;
+}
+
 module.exports = {
   formatNumber: formatNumber,
   formatCurrency: formatCurrency,
   formatPercent: formatPercent,
   formatValue: formatValue,
   processQueryData: processQueryData,
+  inlineMarkdown: inlineMarkdown,
 };
