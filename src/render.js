@@ -33,10 +33,10 @@ function renderCard(container, processed, config) {
   card.style.cssText = [
     'font-family:' + FONT_FAMILY,
     'background:' + COLORS.card_bg,
-    'border:1px solid ' + COLORS.card_border,
-    'border-radius:12px',
-    'box-shadow:' + COLORS.card_shadow,
-    'padding:24px',
+    'border:none',
+    'border-radius:0',
+    'box-shadow:none',
+    'padding:16px 24px',
     'box-sizing:border-box',
     'width:100%',
     'height:100%',
@@ -44,6 +44,7 @@ function renderCard(container, processed, config) {
     'flex-direction:column',
     'gap:16px',
     'overflow:hidden',
+    'margin:0',
   ].join(';');
 
   // Title + Subtitle
