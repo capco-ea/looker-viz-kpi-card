@@ -16,6 +16,23 @@ var DEFAULT_COLORS = [
   '#06b6d4', // cyan-500
 ];
 
+// Named palettes — includes Looker built-ins + popular options
+var PALETTES = {
+  custom:       null, // use individual color pickers
+  default:      ['#10b981', '#3b82f6', '#f59e0b', '#94a3b8', '#f87171', '#8b5cf6', '#ec4899', '#06b6d4'],
+  looker:       ['#3EB0D5', '#B1399E', '#C2DD67', '#592EC2', '#4276BE', '#72D16D', '#FFB900', '#B32F37'],
+  google:       ['#4285F4', '#EA4335', '#FBBC04', '#34A853', '#FF6D01', '#46BDC6', '#7BAAF7', '#F07B72'],
+  pastel:       ['#7FCDBB', '#C994C7', '#FDB863', '#80B1D3', '#FB8072', '#BEBADA', '#B3DE69', '#FCCDE5'],
+  bold:         ['#E31A1C', '#1F78B4', '#33A02C', '#FF7F00', '#6A3D9A', '#B15928', '#A6CEE3', '#FB9A99'],
+  earth:        ['#8C564B', '#E377C2', '#7F7F7F', '#BCBD22', '#17BECF', '#D62728', '#9467BD', '#2CA02C'],
+  ocean:        ['#023858', '#045A8D', '#0570B0', '#3690C0', '#74A9CF', '#A6BDDB', '#D0D1E6', '#F1EEF6'],
+  sunset:       ['#B10026', '#E31A1C', '#FC4E2A', '#FD8D3C', '#FEB24C', '#FED976', '#FFEDA0', '#FFFFCC'],
+  forest:       ['#00441B', '#006D2C', '#238B45', '#41AB5D', '#74C476', '#A1D99B', '#C7E9C0', '#E5F5E0'],
+  corporate:    ['#2C3E50', '#2980B9', '#27AE60', '#F39C12', '#E74C3C', '#9B59B6', '#1ABC9C', '#95A5A6'],
+  tableau10:    ['#4E79A7', '#F28E2B', '#E15759', '#76B7B2', '#59A14F', '#EDC948', '#B07AA1', '#FF9DA7'],
+  colorblind:   ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#56B4E9', '#D55E00', '#F0E442', '#000000'],
+};
+
 var baseOptions = {
   // ── Labels ──────────────────────────────────────────────────
   card_title: {
@@ -132,14 +149,38 @@ var baseOptions = {
   },
 
   // ── Colors ──────────────────────────────────────────────────
-  color_1: { type: 'string', display: 'color', label: 'Segment 1', section: 'Colors', order: 1, default: DEFAULT_COLORS[0] },
-  color_2: { type: 'string', display: 'color', label: 'Segment 2', section: 'Colors', order: 2, default: DEFAULT_COLORS[1] },
-  color_3: { type: 'string', display: 'color', label: 'Segment 3', section: 'Colors', order: 3, default: DEFAULT_COLORS[2] },
-  color_4: { type: 'string', display: 'color', label: 'Segment 4', section: 'Colors', order: 4, default: DEFAULT_COLORS[3] },
-  color_5: { type: 'string', display: 'color', label: 'Segment 5', section: 'Colors', order: 5, default: DEFAULT_COLORS[4] },
+  color_palette: {
+    type: 'string',
+    display: 'select',
+    label: 'Color Palette',
+    section: 'Colors',
+    order: 0,
+    values: [
+      { 'Default': 'default' },
+      { 'Looker Classic': 'looker' },
+      { 'Google': 'google' },
+      { 'Tableau 10': 'tableau10' },
+      { 'Bold': 'bold' },
+      { 'Pastel': 'pastel' },
+      { 'Corporate': 'corporate' },
+      { 'Earth Tones': 'earth' },
+      { 'Ocean': 'ocean' },
+      { 'Sunset': 'sunset' },
+      { 'Forest': 'forest' },
+      { 'Colorblind Safe': 'colorblind' },
+      { 'Custom': 'custom' },
+    ],
+    default: 'default',
+  },
+  color_1: { type: 'string', display: 'color', label: 'Custom 1', section: 'Colors', order: 1, default: DEFAULT_COLORS[0] },
+  color_2: { type: 'string', display: 'color', label: 'Custom 2', section: 'Colors', order: 2, default: DEFAULT_COLORS[1] },
+  color_3: { type: 'string', display: 'color', label: 'Custom 3', section: 'Colors', order: 3, default: DEFAULT_COLORS[2] },
+  color_4: { type: 'string', display: 'color', label: 'Custom 4', section: 'Colors', order: 4, default: DEFAULT_COLORS[3] },
+  color_5: { type: 'string', display: 'color', label: 'Custom 5', section: 'Colors', order: 5, default: DEFAULT_COLORS[4] },
 };
 
 module.exports = {
   baseOptions: baseOptions,
   DEFAULT_COLORS: DEFAULT_COLORS,
+  PALETTES: PALETTES,
 };

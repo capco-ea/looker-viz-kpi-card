@@ -141,10 +141,17 @@ function renderBarSection(processed, config) {
   var section = document.createElement('div');
   var minPct = config.bar_label_min_pct != null ? config.bar_label_min_pct : 15;
 
-  // Get segment colors from config
+  // Resolve colors: palette selection wins, unless "custom" is chosen
+  var paletteName = config.color_palette || 'default';
+  var palette = configModule.PALETTES[paletteName];
   var segColors = [];
-  for (var c = 1; c <= 8; c++) {
-    segColors.push(config['color_' + c] || configModule.DEFAULT_COLORS[c - 1] || '#94a3b8');
+  if (palette) {
+    segColors = palette.slice();
+  } else {
+    // Custom mode — use individual color pickers
+    for (var c = 1; c <= 8; c++) {
+      segColors.push(config['color_' + c] || configModule.DEFAULT_COLORS[c - 1] || '#94a3b8');
+    }
   }
 
   // Bar container
