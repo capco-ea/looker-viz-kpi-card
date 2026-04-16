@@ -53,13 +53,15 @@ function renderCard(container, processed, config) {
     if (processed.title) {
       var title = document.createElement('div');
       title.textContent = processed.title;
-      title.style.cssText = 'font-size:16px;font-weight:600;color:' + COLORS.text_primary + ';line-height:1.2';
+      var titleSize = (config.font_title || 16) + 'px';
+      title.style.cssText = 'font-size:' + titleSize + ';font-weight:600;color:' + COLORS.text_primary + ';line-height:1.2';
       header.appendChild(title);
     }
     if (processed.subtitle) {
       var subtitle = document.createElement('div');
+      var subtitleSize = (config.font_subtitle || 12) + 'px';
       subtitle.innerHTML = helpers.inlineMarkdown(processed.subtitle);
-      subtitle.style.cssText = 'font-size:12px;color:' + COLORS.text_muted + ';margin-top:2px;line-height:1.4';
+      subtitle.style.cssText = 'font-size:' + subtitleSize + ';color:' + COLORS.text_muted + ';margin-top:2px;line-height:1.4';
       header.appendChild(subtitle);
     }
     card.appendChild(header);
@@ -113,14 +115,17 @@ function renderKpiGrid(processed, config) {
 
     var cell = document.createElement('div');
 
+    var kpiLabelSize = (config.font_kpi_label || 12) + 'px';
+    var kpiValueSize = (config.font_kpi_value || 18) + 'px';
+
     var labelEl = document.createElement('div');
     labelEl.textContent = label;
-    labelEl.style.cssText = 'font-size:12px;color:' + COLORS.text_muted + ';margin-bottom:2px';
+    labelEl.style.cssText = 'font-size:' + kpiLabelSize + ';color:' + COLORS.text_muted + ';margin-bottom:2px';
     cell.appendChild(labelEl);
 
     var valueEl = document.createElement('div');
     valueEl.textContent = formattedValue;
-    valueEl.style.cssText = 'font-size:18px;font-weight:600;color:' + COLORS.text_primary + ';font-family:' + FONT_FAMILY;
+    valueEl.style.cssText = 'font-size:' + kpiValueSize + ';font-weight:600;color:' + COLORS.text_primary + ';font-family:' + FONT_FAMILY;
     cell.appendChild(valueEl);
 
     grid.appendChild(cell);
@@ -193,7 +198,8 @@ function renderBarSection(processed, config) {
   if (footerText) {
     var footerEl = document.createElement('div');
     footerEl.innerHTML = helpers.inlineMarkdown(footerText);
-    footerEl.style.cssText = 'font-size:12px;color:' + COLORS.text_muted + ';margin-top:6px;line-height:1.4';
+    var footerSize = (config.font_footer || 12) + 'px';
+    footerEl.style.cssText = 'font-size:' + footerSize + ';color:' + COLORS.text_muted + ';margin-top:6px;line-height:1.4';
     section.appendChild(footerEl);
   }
 

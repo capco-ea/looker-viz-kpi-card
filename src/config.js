@@ -35,6 +35,58 @@ var baseOptions = {
     order: 2,
   },
 
+  // ── Font Sizes ──────────────────────────────────────────────
+  font_title: {
+    type: 'number',
+    display: 'range',
+    label: 'Title Size (px)',
+    section: 'Font Sizes',
+    order: 1,
+    default: 16,
+    min: 10,
+    max: 32,
+  },
+  font_subtitle: {
+    type: 'number',
+    display: 'range',
+    label: 'Subtitle Size (px)',
+    section: 'Font Sizes',
+    order: 2,
+    default: 12,
+    min: 8,
+    max: 24,
+  },
+  font_kpi_label: {
+    type: 'number',
+    display: 'range',
+    label: 'KPI Label Size (px)',
+    section: 'Font Sizes',
+    order: 3,
+    default: 12,
+    min: 8,
+    max: 20,
+  },
+  font_kpi_value: {
+    type: 'number',
+    display: 'range',
+    label: 'KPI Value Size (px)',
+    section: 'Font Sizes',
+    order: 4,
+    default: 18,
+    min: 12,
+    max: 40,
+  },
+  font_footer: {
+    type: 'number',
+    display: 'range',
+    label: 'Footer Text Size (px)',
+    section: 'Font Sizes',
+    order: 5,
+    default: 12,
+    min: 8,
+    max: 20,
+  },
+
   // ── KPI Slots ───────────────────────────────────────────────
   // KPI measure assignments are built dynamically in kpi-card.js
 
