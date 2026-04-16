@@ -171,6 +171,9 @@ function inlineMarkdown(text) {
   s = s.replace(/`(.+?)`/g, '<code style="background:#f1f5f9;padding:1px 4px;border-radius:3px;font-size:11px">$1</code>');
   // Links: [text](url)
   s = s.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" style="color:#3b82f6;text-decoration:underline">$1</a>');
+  // Line breaks: \n or literal \n in config string
+  s = s.replace(/\\n/g, '<br>');
+  s = s.replace(/\n/g, '<br>');
   return s;
 }
 
